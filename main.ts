@@ -1,12 +1,10 @@
 import { mkdirSync, writeFileSync } from "node:fs";
-import { dirname } from "node:path";
+import { join } from "node:path";
 
-const line =
+const LINE =
   "I read every word of all three paragraphs, I swear, but by the end my soul had left my body and the only thing it left behind was a single lowercase k, flatlining on your screen.";
 
-const targets = ["/output/entry.txt", "./entry.txt"];
+const outDir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
 
-for (const target of targets) {
-  mkdirSync(dirname(target), { recursive: true });
-  writeFileSync(target, line, "utf8");
-}
+mkdirSync(outDir, { recursive: true });
+writeFileSync(join(outDir, "entry.txt"), LINE, "utf8");
